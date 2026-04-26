@@ -1,0 +1,297 @@
+\documentclass[aspectratio=169,UTF8,professionalfonts]{ctexbeamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+
+\definecolor{SIOMBlue}{RGB}{40,92,145}
+\definecolor{SIOMDark}{RGB}{32,48,72}
+\definecolor{SoftGray}{RGB}{92,98,108}
+\definecolor{LightBlue}{RGB}{241,246,251}
+\definecolor{RuleGray}{RGB}{214,221,230}
+
+\setbeamercolor{title}{fg=white,bg=SIOMBlue}
+\setbeamercolor{frametitle}{fg=white,bg=SIOMBlue}
+\setbeamercolor{structure}{fg=SIOMBlue}
+\setbeamercolor{section in toc}{fg=SIOMDark}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{block title}{fg=white,bg=SIOMBlue}
+\setbeamercolor{block body}{fg=black,bg=LightBlue}
+\setbeamercolor{footlinebg}{fg=white,bg=SIOMDark}
+
+\setbeamertemplate{frametitle}{
+  \vspace{0.18em}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.8ex,dp=1.1ex,leftskip=1em,rightskip=1em]{frametitle}
+    \insertframetitle
+  \end{beamercolorbox}
+}
+
+\newcommand{\UCASbadge}[2][0.95cm]{%
+  \begin{tikzpicture}[baseline=(box.base)]
+    \node[fill=SIOMDark,rounded corners=1.2pt,inner sep=2.5pt] (box) {\includegraphics[width=#1]{#2}};
+  \end{tikzpicture}%
+}
+
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{
+    \begin{beamercolorbox}[wd=.74\paperwidth,ht=2.8ex,dp=1.1ex,leftskip=1em]{footlinebg}
+      \scriptsize 中国科学院大学 / 中国科学院上海光学精密机械研究所
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.8ex,dp=1.1ex,rightskip=1em plus1fil]{footlinebg}
+      \scriptsize \insertshortauthor \hfill \insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}
+  }
+}
+
+\setbeamertemplate{headline}{}
+
+\AtBeginSection[]{
+  \begin{frame}{汇报提纲}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+\title[组会汇报]{3D打印玻璃与超高斯光纤阶段进展汇报}
+\subtitle{2026年4月27日组会}
+\author[姓名]{汇报人：姓名}
+\institute[UCAS \& SIOM]{
+  中国科学院大学\\
+  中国科学院上海光学精密机械研究所
+}
+\date{2026年4月27日}
+
+\logo{\UCASbadge[0.58cm]{UCAS_logo.png}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[SIOMBlue] (current page.north west) rectangle ([yshift=-1.7cm]current page.north east);
+    \fill[LightBlue] (current page.south west) rectangle ([yshift=0.8cm]current page.south east);
+    \draw[RuleGray,line width=0.6pt] ([xshift=1.1cm,yshift=-4.95cm]current page.north west) -- ([xshift=-1.1cm,yshift=-4.95cm]current page.north east);
+  \end{tikzpicture}
+
+  \vspace{0.34cm}
+  \begin{minipage}{0.14\textwidth}
+    \centering
+    \UCASbadge[0.78cm]{UCAS_logo.png}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.58\textwidth}
+    \raggedleft
+    \includegraphics[width=0.74\linewidth]{SIOM_logo.jpg}
+  \end{minipage}
+
+  \vspace{0.72cm}
+
+  {\usebeamerfont{title}\color{SIOMDark}\LARGE\bfseries \inserttitle\par}
+  \vspace{0.28cm}
+  {\usebeamerfont{subtitle}\color{SoftGray}\large \insertsubtitle\par}
+
+  \vspace{0.62cm}
+
+  \begin{block}{汇报信息}
+    \small
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{>{\bfseries}p{2.6cm}p{8.2cm}}
+      汇报人 & 姓名 \\
+      导师 & 导师姓名 \\
+      专业 & 光学工程 \\
+      汇报内容 & 课题1：3D打印玻璃；课题2：超高斯光纤 \\
+      汇报时长 & 15 min \\
+    \end{tabular}
+  \end{block}
+\end{frame}
+
+\begin{frame}{汇报提纲}
+  \tableofcontents
+\end{frame}
+
+\section{课题1：3D打印玻璃}
+
+\begin{frame}{本周工作}
+  \begin{block}{已完成工作}
+    \begin{enumerate}
+      \item 完成光路校准。
+      \item 完成四批次样品制备，总体样品量为 $2\times2\times6$。
+    \end{enumerate}
+  \end{block}
+
+  \begin{block}{本周推进重点}
+    围绕打印实验推进，重点完成了实验准备和一轮参数样品制备，为后续比较重熔策略和缺陷表现提供了样品基础。
+  \end{block}
+\end{frame}
+
+\begin{frame}{主要结果}
+  \begin{block}{阶段性结果}
+    改变重熔策略后，样品表面的 \textbf{surface ridges} 明显缓解，说明重熔过程对打印表面形貌优化具有积极作用。
+  \end{block}
+
+  \begin{itemize}
+    \item 这里的 \textbf{surface ridges} 可理解为打印后表面沿扫描/堆叠方向形成的棱状凸起。
+    \item 当前结论是“有所缓解”，但仍需进一步量化，如结合显微形貌、轮廓测量或截面结果进行支撑。
+    \item 现阶段可以先把它作为重熔策略有效性的初步证据。
+  \end{itemize}
+
+  \vspace{0.25cm}
+  \fbox{\parbox[c][2.5cm][c]{0.92\linewidth}{\centering 可插入“重熔前后表面形貌对比图”}}
+\end{frame}
+
+\begin{frame}{当前问题}
+  \begin{alertblock}{主要问题}
+    \begin{enumerate}
+      \item 在工艺窗口内打印时，偶尔出现颗粒状物体。
+      \item 样品可复现性较差。
+    \end{enumerate}
+  \end{alertblock}
+
+  \begin{block}{当前判断}
+    目前问题不在于“完全无法打印”，而在于工艺窗口内仍存在偶发性缺陷和批次间波动。这说明除激光参数外，粉床沉积一致性、局部热积累、粉末状态等因素也可能共同影响成形质量。
+  \end{block}
+\end{frame}
+
+\begin{frame}{文献总结对当前问题的启发}
+  \begin{block}{综合总结中的缺陷链条}
+    粉床异常或飞溅颗粒
+    $\rightarrow$
+    局部吸收/传热异常
+    $\rightarrow$
+    熔池不稳定或熔化不足
+    $\rightarrow$
+    表面颗粒、未熔合、层间缺陷
+    $\rightarrow$
+    后续铺粉受扰
+    $\rightarrow$
+    缺陷逐层累积
+  \end{block}
+
+  \begin{itemize}
+    \item 当前观察到的“颗粒状物体”与文献中的飞溅颗粒、局部团聚颗粒、重凝固颗粒有相似性。
+    \item 可复现性差也可能不是单一参数问题，而是铺粉、局部热积累和颗粒残留共同作用的结果。
+    \item 对玻璃体系还需额外考虑高黏度熔体、低热导率、吸收不均和热冲击敏感性。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{基于文献的排查思路}
+  \begin{block}{优先排查的三条线}
+    \begin{enumerate}
+      \item \textbf{粉床因素}：铺粉是否均匀，局部是否有堆粉、缺粉、团聚。
+      \item \textbf{能量输入因素}：是否存在局部过热喷溅或局部熔深不足。
+      \item \textbf{颗粒来源判断}：区分未熔粉末、飞溅重凝固颗粒和污染物。
+    \end{enumerate}
+  \end{block}
+
+  \begin{block}{建议记录指标}
+    \begin{itemize}
+      \item 每层打印后表面图像，标记颗粒位置、尺寸和密度。
+      \item 观察颗粒是否沿扫描道、边缘或铺粉异常区域集中。
+      \item 将后续缺陷与前一层表面异常对齐，判断是否存在逐层累积。
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{下周计划}
+  \begin{block}{下一步工作}
+    \begin{enumerate}
+      \item 重点摸排颗粒状物体的出现原因。
+      \item 优化粉床沉积方案，提升打印稳定性。
+      \item 继续验证重熔策略对 surface ridges 改善的稳定性。
+    \end{enumerate}
+  \end{block}
+
+  \begin{block}{预期目标}
+    先解决“偶发颗粒缺陷”和“可复现性差”这两个问题，再进一步收缩参数窗口并提高打印一致性。
+  \end{block}
+\end{frame}
+
+\section{课题2：超高斯光纤}
+
+\begin{frame}{本周工作}
+  \begin{block}{已完成工作}
+    \begin{enumerate}
+      \item 完成专利写作。
+      \item 完成 PCVD 工艺缺陷仿真。
+    \end{enumerate}
+  \end{block}
+
+  \begin{block}{阶段推进}
+    本周该部分以文稿和仿真推进为主，实验侧暂无新增卡点，整体进展较平稳。
+  \end{block}
+\end{frame}
+
+\begin{frame}{主要结果}
+  \begin{block}{阶段性结果}
+    \begin{itemize}
+      \item 专利已提交陈老师把关。
+      \item 缺陷相关问题已向厂家答复。
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{当前状态}
+    该课题本周主要成果在于形成了可交付文本和阶段性分析反馈，为后续联合仿真工作做了铺垫。
+  \end{block}
+\end{frame}
+
+\begin{frame}{下周计划}
+  \begin{block}{下一步工作}
+    开展 COMSOL 导出模场数据与 Zemax 透镜数据的联合仿真。
+  \end{block}
+
+  \begin{block}{目标}
+    从器件/模场结果推进到系统级分析，建立更完整的联合仿真链路。
+  \end{block}
+\end{frame}
+
+\section{总结与讨论}
+
+\begin{frame}{总结}
+  \begin{enumerate}
+    \item 3D打印玻璃部分已完成一轮样品制备，并观察到重熔策略对表面 surface ridges 的缓解作用。
+    \item 当前核心问题集中在偶发颗粒缺陷和可复现性差。
+    \item 超高斯光纤部分本周以专利和仿真为主，已完成阶段性交付与沟通。
+    \item 下周重点分别是：打印稳定性优化，以及 COMSOL-Zemax 联合仿真。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{希望讨论的问题}
+  \begin{block}{问题 1}
+    对于 3D 打印玻璃中的颗粒状缺陷，优先应从参数、粉床沉积，还是材料状态入手排查更高效？
+  \end{block}
+
+  \begin{block}{问题 2}
+    粉床沉积方案优化是否需要单独设计对照实验，以提高后续参数窗口结论的可信度？
+  \end{block}
+\end{frame}
+
+{
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[white] (current page.south west) rectangle (current page.north east);
+    \fill[SIOMBlue] ([xshift=0.7cm,yshift=-0.7cm]current page.north west) rectangle ([xshift=-0.7cm,yshift=-1.55cm]current page.north east);
+  \end{tikzpicture}
+
+  \vspace{1.8cm}
+  \begin{center}
+    \UCASbadge[0.82cm]{UCAS_logo.png}\\[0.55cm]
+    {\color{SIOMDark}\LARGE\bfseries 谢谢！}\\[0.32cm]
+    {\color{SoftGray}\large 欢迎讨论与指正}
+  \end{center}
+
+  \vfill
+  \hfill\includegraphics[width=3.2cm]{SIOM_logo.jpg}\hspace{0.55cm}
+\end{frame}
+}
+
+\end{document}

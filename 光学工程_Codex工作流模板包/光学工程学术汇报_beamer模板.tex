@@ -1,0 +1,286 @@
+\documentclass[aspectratio=169,UTF8,professionalfonts]{ctexbeamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+
+\definecolor{SIOMBlue}{RGB}{40,92,145}
+\definecolor{SIOMDark}{RGB}{32,48,72}
+\definecolor{SoftGray}{RGB}{92,98,108}
+\definecolor{LightBlue}{RGB}{241,246,251}
+\definecolor{RuleGray}{RGB}{214,221,230}
+
+\setbeamercolor{title}{fg=white,bg=SIOMBlue}
+\setbeamercolor{frametitle}{fg=white,bg=SIOMBlue}
+\setbeamercolor{structure}{fg=SIOMBlue}
+\setbeamercolor{section in toc}{fg=SIOMDark}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{block title}{fg=white,bg=SIOMBlue}
+\setbeamercolor{block body}{fg=black,bg=LightBlue}
+\setbeamercolor{footlinebg}{fg=white,bg=SIOMDark}
+
+\setbeamertemplate{frametitle}{
+  \vspace{0.18em}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.8ex,dp=1.1ex,leftskip=1em,rightskip=1em]{frametitle}
+    \insertframetitle
+  \end{beamercolorbox}
+}
+
+\newcommand{\UCASbadge}[2][0.95cm]{%
+  \begin{tikzpicture}[baseline=(box.base)]
+    \node[fill=SIOMDark,rounded corners=1.2pt,inner sep=2.5pt] (box) {\includegraphics[width=#1]{#2}};
+  \end{tikzpicture}%
+}
+
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{
+    \begin{beamercolorbox}[wd=.74\paperwidth,ht=2.8ex,dp=1.1ex,leftskip=1em]{footlinebg}
+      \scriptsize 中国科学院大学 / 中国科学院上海光学精密机械研究所
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[wd=.26\paperwidth,ht=2.8ex,dp=1.1ex,rightskip=1em plus1fil]{footlinebg}
+      \scriptsize \insertshortauthor \hfill \insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}
+  }
+}
+
+\setbeamertemplate{headline}{}
+
+\AtBeginSection[]{
+  \begin{frame}{汇报提纲}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+\title[组会汇报]{基于光学工程研究场景的学术汇报标题}
+\subtitle{Academic Beamer Template for Optical Engineering}
+\author[姓名]{汇报人：姓名}
+\institute[UCAS \& SIOM]{
+  中国科学院大学\\
+  中国科学院上海光学精密机械研究所
+}
+\date{\today}
+
+\logo{\UCASbadge[0.58cm]{UCAS_logo.png}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[SIOMBlue] (current page.north west) rectangle ([yshift=-1.7cm]current page.north east);
+    \fill[LightBlue] (current page.south west) rectangle ([yshift=0.8cm]current page.south east);
+    \draw[RuleGray,line width=0.6pt] ([xshift=1.1cm,yshift=-4.95cm]current page.north west) -- ([xshift=-1.1cm,yshift=-4.95cm]current page.north east);
+  \end{tikzpicture}
+
+  \vspace{0.34cm}
+  \begin{minipage}{0.14\textwidth}
+    \centering
+    \UCASbadge[0.78cm]{UCAS_logo.png}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.58\textwidth}
+    \raggedleft
+    \includegraphics[width=0.74\linewidth]{SIOM_logo.jpg}
+  \end{minipage}
+
+  \vspace{0.72cm}
+
+  {\usebeamerfont{title}\color{SIOMDark}\LARGE\bfseries \inserttitle\par}
+  \vspace{0.28cm}
+  {\usebeamerfont{subtitle}\color{SoftGray}\large \insertsubtitle\par}
+
+  \vspace{0.62cm}
+
+  \begin{block}{汇报信息}
+    \small
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{>{\bfseries}p{2.6cm}p{8.2cm}}
+      汇报人 & 姓名 \\
+      导师 & 导师姓名 \\
+      专业 & 光学工程 \\
+      课题 & 课题名称 / 项目名称 \\
+      日期 & \insertdate \\
+    \end{tabular}
+  \end{block}
+
+  \vfill
+  \hfill
+  {\small\color{SoftGray}Optical Engineering Presentation Template}
+\end{frame}
+
+\begin{frame}{汇报提纲}
+  \tableofcontents
+\end{frame}
+
+\section{研究背景}
+
+\begin{frame}{研究背景与问题提出}
+  \begin{columns}[T]
+    \column{0.58\textwidth}
+    \begin{itemize}
+      \item 课题所处的大背景与应用场景
+      \item 当前领域中的关键技术瓶颈
+      \item 与本工作直接相关的两个核心问题
+      \item 本次汇报聚焦的阶段目标
+    \end{itemize}
+
+    \column{0.38\textwidth}
+    \begin{block}{建议写法}
+      \begin{itemize}
+        \item 背景不要铺太满
+        \item 直接引出问题
+        \item 明确本次推进点
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{国内外研究现状}
+  \begin{itemize}
+    \item 方向一：核心代表工作与不足
+    \item 方向二：常用技术路线与局限
+    \item 方向三：与你课题最相关的参考方案
+  \end{itemize}
+
+  \vspace{0.55cm}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{p{2.7cm}p{2.9cm}p{2.8cm}p{3.0cm}}
+      \toprule
+      文献/团队 & 方法路线 & 主要结果 & 对本课题启发 \\
+      \midrule
+      文献 A & 方法 A & 结果 A & 启发 A \\
+      文献 B & 方法 B & 结果 B & 启发 B \\
+      文献 C & 方法 C & 结果 C & 启发 C \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\section{研究方案}
+
+\begin{frame}{研究目标与技术路线}
+  \begin{block}{研究目标}
+    用 2--3 句话明确说明本阶段想解决什么问题、达到什么指标。
+  \end{block}
+
+  \begin{block}{技术路线}
+    可替换为流程图、系统图、实验路线图或算法框架图。
+  \end{block}
+
+  \vspace{0.35cm}
+  \centering
+  \fbox{\parbox[c][3.7cm][c]{0.82\linewidth}{\centering 在此插入技术路线图 / 系统结构图}}
+\end{frame}
+
+\begin{frame}{实验系统或理论模型}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item 光源、器件、探测模块
+      \item 关键参数与控制变量
+      \item 标定方法与测量流程
+      \item 数据采集与处理方式
+    \end{itemize}
+
+    \column{0.44\textwidth}
+    \fbox{\parbox[c][4.2cm][c]{\linewidth}{\centering 插入系统示意图 / 光路图}}
+  \end{columns}
+\end{frame}
+
+\section{实验结果}
+
+\begin{frame}{阶段性结果展示}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \fbox{\parbox[c][4.0cm][c]{\linewidth}{\centering 图 1：实验结果 / 仿真结果}}
+
+    \column{0.48\textwidth}
+    \fbox{\parbox[c][4.0cm][c]{\linewidth}{\centering 图 2：对比结果 / 参数影响}}
+  \end{columns}
+
+  \vspace{0.45cm}
+  \begin{itemize}
+    \item 结果 1：一句话讲清观察到的现象
+    \item 结果 2：一句话讲清与预期是否一致
+    \item 结果 3：一句话讲清当前最关键的解释
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{数据分析与讨论}
+  \begin{block}{结果解读}
+    \begin{itemize}
+      \item 哪个趋势最稳定，是否具有重复性
+      \item 哪个指标最能支撑当前结论
+      \item 与已有工作相比，新结果的差异在哪里
+    \end{itemize}
+  \end{block}
+
+  \begin{alertblock}{当前问题}
+    \begin{itemize}
+      \item 可能存在的误差来源
+      \item 尚未排除的干扰因素
+      \item 需要继续补的对照实验
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\section{总结与计划}
+
+\begin{frame}{本阶段总结}
+  \begin{enumerate}
+    \item 已完成的核心工作
+    \item 已获得的阶段性认识
+    \item 当前最突出的难点
+    \item 本次汇报希望讨论的问题
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{下一步工作计划}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{p{3.3cm}p{5.4cm}p{2.4cm}}
+      \toprule
+      任务 & 目标 & 时间安排 \\
+      \midrule
+      文献补充 & 聚焦某一关键方向 & 本周 \\
+      实验优化 & 调整关键参数并复测 & 下周 \\
+      数据整理 & 形成图表和分析初稿 & 两周内 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+{
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[white] (current page.south west) rectangle (current page.north east);
+    \fill[SIOMBlue] ([xshift=0.7cm,yshift=-0.7cm]current page.north west) rectangle ([xshift=-0.7cm,yshift=-1.55cm]current page.north east);
+  \end{tikzpicture}
+
+  \vspace{1.8cm}
+  \begin{center}
+    \UCASbadge[0.82cm]{UCAS_logo.png}\\[0.55cm]
+    {\color{SIOMDark}\LARGE\bfseries 谢谢！}\\[0.32cm]
+    {\color{SoftGray}\large 欢迎讨论与指正}
+  \end{center}
+
+  \vfill
+  \hfill\includegraphics[width=3.2cm]{SIOM_logo.jpg}\hspace{0.55cm}
+\end{frame}
+}
+
+\end{document}
